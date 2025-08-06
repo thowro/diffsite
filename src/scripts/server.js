@@ -2,7 +2,7 @@ const express = require('express');
 const app = express(); 
 const axios = require('axios'); 
 const fs = require('fs');
-const marked = require('marked');
+const { marked } = require('marked');
 
 function replaceAll(str, find, replace) {
     return str.replace(new RegExp(find, 'g'), replace)
@@ -16,8 +16,9 @@ app.use((req, res, next) => {
   next()
 })
 
-app.get('/', (req, res) => { 
-  let content = marked(fs.readFileSync('./README.md', 'utf8'))
+app.get('/', (req, res) => {
+  const raw = fs.readFileSync('./README.md', 'utf8');
+  let content = marked.parse(raw);
   res.send( '<div class="markdown-body" style="margin: 0 auto 0 auto; max-width: 850px; padding: 0 12px 0 12px">'
      + '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/3.0.1/github-markdown.min.css">' 
      + content 
